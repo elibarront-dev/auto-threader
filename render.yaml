@@ -1,0 +1,14 @@
+# Deploy from GitHub: https://render.com -> New -> Background Worker -> Connect repo
+# Or use this Blueprint for one-click deploy (set env vars in Dashboard after).
+
+services:
+  - type: worker
+    name: discord-thumbnail-bot
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
